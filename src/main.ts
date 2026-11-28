@@ -1,10 +1,14 @@
-import { app, BrowserWindow, ipcMain } from "electron"
+import { app, BrowserWindow, ipcMain, Menu } from "electron"
 import { join } from "node:path"
 import { Manager } from "./core/manager"
+import { Settings } from "./settings/settings"
 
-const manager = new Manager()
+const settings = new Settings()
+const manager = new Manager(settings)
 
 let mainWindow: BrowserWindow | null = null
+let settingsWindow: BrowserWindow | null = null
+
 let wasCompleted = false
 
 function sendTimerUpdate() {
@@ -58,6 +62,48 @@ ipcMain.handle("timer:get-current-duration", () => {
 	return manager.getCurrentDuration()
 })
 
+ipcMain.handle("settings:open", () => {
+	createSettingsWindow()
+})
+
+ipcMain.handle("settings:close", () => {
+	settingsWindow?.close()
+})
+
+ipcMain.handle("settings:get-sounds-muted", () => {
+	return settings.isSoundsEnabled
+})
+
+ipcMain.handle("settings:toggle-sounds", () => {
+	settings.toggleSounds()
+	return settings.isSoundsEnabled
+})
+
+Menu.setApplicationMenu(null)
+
+const createSettingsWindow = () => {
+	settingsWindow = new BrowserWindow({
+		width: 600,
+		height: 700,
+		webPreferences: {
+			preload: join(__dirname, "preload.js"),
+			contextIsolation: true,
+			nodeIntegration: true,
+		},
+		resizable: false,
+		transparent: false,
+		frame: true,
+	})
+
+	settingsWindow.setBackgroundMaterial("acrylic")
+
+	settingsWindow.loadFile(join(__dirname, "../settings/settings.html"))
+
+	settingsWindow.on("closed", () => {
+		settingsWindow = null
+	})
+}
+
 const createWindow = () => {
 	mainWindow = new BrowserWindow({
 		width: 600,
@@ -70,7 +116,6 @@ const createWindow = () => {
 		resizable: false,
 		transparent: false,
 		frame: true,
-		titleBarStyle: "hidden",
 	})
 
 	mainWindow.setBackgroundMaterial("acrylic")

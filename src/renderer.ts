@@ -11,11 +11,36 @@ const titleLogo = document.querySelector("#title-logo") as HTMLImageElement
 const progressRing = document.querySelector("#timer-ring-progress") as SVGCircleElement
 const timerContainer = document.querySelector("#timer-container")
 
+const settings = document.querySelector("#settings")
+const volume = document.querySelector("#volume") as HTMLImageElement
+
 const alarm = new Audio("./src/public/sounds/alarm.mp3")
 alarm.volume = 1
 alarm.loop = true
 
 let wasCompleted = false
+
+async function initSound() {
+	const isEnable = await window.timerAPI.isSoundsMuted()
+
+	alarm.muted = !isEnable
+	renderTimerStateVolume()
+}
+
+void initSound()
+
+async function toggleSound() {
+	const isEnable = await window.timerAPI.toggleSounds()
+
+	alarm.muted = !isEnable
+	renderTimerStateVolume()
+}
+
+function renderTimerStateVolume() {
+	if (!volume) return
+
+	volume.src = alarm.muted ? "./src/public/svg/volume-x.svg" : "./src/public/svg/volume-1.svg"
+}
 
 async function getTimeDifference() {
 	const duration = await window.timerAPI.getCurrentDuration()
@@ -64,6 +89,14 @@ async function renderTimer(state: TimerState) {
 		titleLogo.src = state.mode === "work" ? "./src/public/svg/work-icon-accent.svg" : "./src/public/svg/coffe-icon-accent.svg"
 	}
 
+	if (volume) {
+		if (alarm.muted) {
+			volume.src = "./src/public/svg/volume-x.svg"
+		} else {
+			volume.src = "./src/public/svg/volume-1.svg"
+		}
+	}
+
 	if (progressRing) {
 		const percentage = await getProgressPercentage(state)
 
@@ -84,10 +117,17 @@ function playAlarm(state: TimerState) {
 	}
 }
 
-function stopAlarm() {
+async function stopAlarm() {
 	alarm.pause()
 	alarm.currentTime = 0
+	timerContainer?.classList.remove("completed")
 	wasCompleted = false
+	const state = await window.timerAPI.get()
+	const nextMode = state.mode === "work" ? "chill" : "work"
+
+	await window.timerAPI.reset()
+	renderTimer(await window.timerAPI.switchMode(nextMode))
+	renderTimer(await window.timerAPI.start())
 }
 
 window.timerAPI.onUpdate((state) => {
@@ -96,18 +136,18 @@ window.timerAPI.onUpdate((state) => {
 	renderTimer(state)
 })
 
+settings?.addEventListener("click", () => {
+	window.timerAPI.openSettings()
+})
+
+volume?.addEventListener("click", async () => {
+	void toggleSound()
+})
+
 timerContainer?.addEventListener("click", async () => {
 	if (!wasCompleted) return
 
-	stopAlarm()
-	timerContainer.classList.remove("completed")
-
-	const state = await window.timerAPI.get()
-	const nextMode = state.mode === "work" ? "chill" : "work"
-
-	await window.timerAPI.reset()
-	renderTimer(await window.timerAPI.switchMode(nextMode))
-	renderTimer(await window.timerAPI.start())
+	await stopAlarm()
 })
 
 startButton?.addEventListener("click", async () => {
@@ -116,11 +156,17 @@ startButton?.addEventListener("click", async () => {
 })
 
 stopButton?.addEventListener("click", async () => {
+	if (wasCompleted) {
+		await stopAlarm()
+	}
+
 	renderTimer(await window.timerAPI.stop())
 })
 
 resetButton?.addEventListener("click", async () => {
-	stopAlarm()
+	if (wasCompleted) {
+		await stopAlarm()
+	}
 	renderTimer(await window.timerAPI.reset())
 })
 

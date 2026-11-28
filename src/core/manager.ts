@@ -1,3 +1,4 @@
+import { Settings } from "../settings/settings"
 import { Timer } from "./timer"
 
 type TimerMode = "work" | "chill"
@@ -7,11 +8,8 @@ export class Manager {
 
 	private mode: TimerMode = "work"
 
-	public workTime: number = 60 * 60 * 2
-	public chillTime: number = 0.3 * 60
-
-	constructor() {
-		this.timer.setDuration(this.workTime)
+	constructor(private settings: Settings) {
+		this.timer.setDuration(this.settings.workTime)
 	}
 
 	start(onTick?: () => void) {
@@ -44,6 +42,6 @@ export class Manager {
 	}
 
 	getCurrentDuration() {
-		return this.mode === "work" ? this.workTime : this.chillTime
+		return this.mode === "work" ? this.settings.workTime : this.settings.chillTime
 	}
 }

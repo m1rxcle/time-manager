@@ -6,7 +6,7 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'" />
 		<meta http-equiv="X-Content-Security-Policy" content="default-src 'self'; script-src 'self'" />
 		<link rel="stylesheet" href="./src/styles/style.css" />
-		<script src="./dist/renderer.js" defer></script>
+		<script src="./build/renderer.js" defer></script>
 		<title>Time Manager</title>
 	</head>
 	<body>
@@ -17,8 +17,8 @@
 					<h1 id="title"><span class="focus">Focus</span> Flow</h1>
 				</div>
 				<div class="icons-container">
-					<img src="./src/public/svg/settings.svg" alt="logo" />
-					<img src="./src/public/svg/volume-1.svg" alt="logo" />
+					<img id="settings" src="./src/public/svg/settings.svg" alt="logo" />
+					<img id="volume" src="./src/public/svg/volume-1.svg" alt="logo" />
 				</div>
 			</header>
 

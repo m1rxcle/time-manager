@@ -18,5 +18,10 @@ interface Window {
 		switchMode: (mode: TimerMode) => Promise<TimerState>
 		getCurrentDuration: () => Promise<number>
 		onUpdate: (callback: (state: TimerState) => void) => () => void
+
+		openSettings: () => Promise<void>
+		closeSettings: () => Promise<void>
+		isSoundsMuted: () => Promise<boolean>
+		toggleSounds: () => Promise<boolean>
 	}
 }

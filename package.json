@@ -2,10 +2,28 @@
 	"name": "time-manager",
 	"version": "1.0.0",
 	"description": "",
-	"main": "dist/main.js",
+	"main": "build/main.js",
 	"scripts": {
 		"build": "tsc",
+		"dist": "npm run build && electron-builder",
 		"start": "npm run build && electron ."
+	},
+	"build": {
+		"appId": "com.timemanager.app",
+		"productName": "Time Manager",
+		"directories": {
+			"output": "release"
+		},
+		"files": [
+			"build/**/*",
+			"index.html",
+			"src/styles/**/*",
+			"src/public/**/*",
+			"package.json"
+		],
+		"win": {
+			"target": "nsis"
+		}
 	},
 	"keywords": [],
 	"author": "m1rxcle",
@@ -14,6 +32,7 @@
 	"devDependencies": {
 		"@types/node": "^26.6.5",
 		"electron": "^44.7.0",
+		"electron-builder": "^26.15.3",
 		"typescript": "^7.0.2"
 	}
 }
