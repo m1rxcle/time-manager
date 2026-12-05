@@ -106,8 +106,6 @@ const createWindow = () => {
 	mainWindow.setBackgroundMaterial("acrylic")
 
 	mainWindow.loadFile(join(__dirname, "../index.html"))
-
-	mainWindow.webContents.openDevTools()
 }
 
 app.whenReady().then(() => {

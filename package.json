@@ -19,6 +19,7 @@
 			"index.html",
 			"src/styles/**/*",
 			"src/public/**/*",
+			"src/settings/**/*",
 			"package.json"
 		],
 		"win": {
