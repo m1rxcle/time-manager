@@ -2,15 +2,73 @@
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'" />
-		<meta http-equiv="X-Content-Security-Policy" content="default-src 'self'; script-src 'self'" />
-		<link rel="stylesheet" href="./src/styles/settings.css" />
-		<script src="./build/settings-renderer.js" defer></script>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="../styles/settings.css" />
+		<script src="../../build/settings/settings-renderer.js" defer></script>
+
 		<title>Settings</title>
 	</head>
 	<body>
 		<main>
-			<h1>Settings</h1>
+			<header class="settings-header">
+				<button id="button-back" class="button-back">Назад</button>
+			</header>
+
+			<section>
+				<h1 class="settings-title">Настройки</h1>
+				<div class="settings-container">
+					<div class="settings-item-container">
+						<div class="timer-name-container">
+							<img id="title-logo" src="../public/svg/work-icon.svg" alt="logo" />
+							<h2 class="section-item-title">Work session</h2>
+						</div>
+
+						<div class="input-container">
+							<div>
+								<input id="work-hours" />
+								<p class="description">ЧАСЫ</p>
+							</div>
+							<div class="divider"></div>
+							<div>
+								<input id="work-minutes" />
+								<p class="description">МИНУТЫ</p>
+							</div>
+							<div class="divider"></div>
+
+							<div>
+								<input id="work-seconds" />
+								<p class="description">СЕКУНДЫ</p>
+							</div>
+						</div>
+					</div>
+					<div class="settings-item-container">
+						<div class="timer-name-container">
+							<img id="title-logo" src="../public/svg/chill-icon.svg" alt="logo" />
+							<h2 class="section-item-title">Chill session</h2>
+						</div>
+						<div class="input-container">
+							<div class="input-with-description-container">
+								<input id="chill-hours" />
+								<p class="description">ЧАСЫ</p>
+							</div>
+							<div class="divider"></div>
+
+							<div class="input-with-description-container">
+								<input id="chill-minutes" />
+								<p class="description">МИНУТЫ</p>
+							</div>
+
+							<div class="divider"></div>
+
+							<div class="input-with-description-container">
+								<input id="chill-seconds" />
+								<p class="description">СЕКУНДЫ</p>
+							</div>
+						</div>
+					</div>
+					<button class="save-settings-button">Сохранить</button>
+				</div>
+			</section>
 		</main>
 	</body>
 </html>

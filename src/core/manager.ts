@@ -44,4 +44,27 @@ export class Manager {
 	getCurrentDuration() {
 		return this.mode === "work" ? this.settings.workTime : this.settings.chillTime
 	}
+
+	getSettings() {
+		return {
+			workTime: this.settings.workTime,
+			chillTime: this.settings.chillTime,
+		}
+	}
+
+	changeWorkTime(time: number) {
+		this.settings.changeWorkTime(time)
+
+		if (this.mode === "work") {
+			this.timer.reset(time)
+		}
+	}
+
+	changeChillTime(time: number) {
+		this.settings.changeChillTime(time)
+
+		if (this.mode === "chill") {
+			this.timer.reset(time)
+		}
+	}
 }

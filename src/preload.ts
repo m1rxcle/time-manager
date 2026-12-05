@@ -10,6 +10,10 @@ contextBridge.exposeInMainWorld("timerAPI", {
 
 	openSettings: () => ipcRenderer.invoke("settings:open"),
 	closeSettings: () => ipcRenderer.invoke("settings:close"),
+	getSettings: () => ipcRenderer.invoke("settings:get"),
+	changeWorkTime: (time: number) => ipcRenderer.invoke("settings:changeWork", time),
+	changeChillTime: (time: number) => ipcRenderer.invoke("settings:changeChill", time),
+
 	isSoundsMuted: () => ipcRenderer.invoke("settings:get-sounds-muted"),
 	toggleSounds: () => ipcRenderer.invoke("settings:toggle-sounds"),
 

@@ -7,7 +7,6 @@ const settings = new Settings()
 const manager = new Manager(settings)
 
 let mainWindow: BrowserWindow | null = null
-let settingsWindow: BrowserWindow | null = null
 
 let wasCompleted = false
 
@@ -63,11 +62,15 @@ ipcMain.handle("timer:get-current-duration", () => {
 })
 
 ipcMain.handle("settings:open", () => {
-	createSettingsWindow()
+	if (!mainWindow || mainWindow.isDestroyed()) return
+
+	mainWindow.loadFile(join(__dirname, "../src/settings/settings.html"))
 })
 
 ipcMain.handle("settings:close", () => {
-	settingsWindow?.close()
+	if (!mainWindow || mainWindow.isDestroyed()) return
+
+	mainWindow.loadFile(join(__dirname, "../index.html"))
 })
 
 ipcMain.handle("settings:get-sounds-muted", () => {
@@ -79,30 +82,12 @@ ipcMain.handle("settings:toggle-sounds", () => {
 	return settings.isSoundsEnabled
 })
 
+ipcMain.handle("settings:get", () => manager.getSettings())
+
+ipcMain.handle("settings:changeWork", (_, time: number) => manager.changeWorkTime(time))
+ipcMain.handle("settings:changeChill", (_, time: number) => manager.changeChillTime(time))
+
 Menu.setApplicationMenu(null)
-
-const createSettingsWindow = () => {
-	settingsWindow = new BrowserWindow({
-		width: 600,
-		height: 700,
-		webPreferences: {
-			preload: join(__dirname, "preload.js"),
-			contextIsolation: true,
-			nodeIntegration: true,
-		},
-		resizable: false,
-		transparent: false,
-		frame: true,
-	})
-
-	settingsWindow.setBackgroundMaterial("acrylic")
-
-	settingsWindow.loadFile(join(__dirname, "../settings/settings.html"))
-
-	settingsWindow.on("closed", () => {
-		settingsWindow = null
-	})
-}
 
 const createWindow = () => {
 	mainWindow = new BrowserWindow({
@@ -121,6 +106,8 @@ const createWindow = () => {
 	mainWindow.setBackgroundMaterial("acrylic")
 
 	mainWindow.loadFile(join(__dirname, "../index.html"))
+
+	mainWindow.webContents.openDevTools()
 }
 
 app.whenReady().then(() => {

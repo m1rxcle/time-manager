@@ -12,6 +12,7 @@ const progressRing = document.querySelector("#timer-ring-progress") as SVGCircle
 const timerContainer = document.querySelector("#timer-container")
 
 const settings = document.querySelector("#settings")
+
 const volume = document.querySelector("#volume") as HTMLImageElement
 
 const alarm = new Audio("./src/public/sounds/alarm.mp3")

@@ -21,6 +21,13 @@ interface Window {
 
 		openSettings: () => Promise<void>
 		closeSettings: () => Promise<void>
+		getSettings: () => Promise<{
+			workTime: number
+			chillTime: number
+		}>
+		changeWorkTime: (time: number) => Promise<void>
+		changeChillTime: (time: number) => Promise<void>
+
 		isSoundsMuted: () => Promise<boolean>
 		toggleSounds: () => Promise<boolean>
 	}
